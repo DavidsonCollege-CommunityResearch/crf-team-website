@@ -1,0 +1,168 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/*$/, "/");
+
+const heroPhotos = [
+    { photo: "arnav-biyani.png", top: "0%", left: "28%", size: 128, rot: -4 },
+    { photo: "kevin-wang.jpg", top: "3%", left: "68%", size: 92, rot: 8 },
+    { photo: "laurie-heyer.jpg", top: "34%", left: "2%", size: 108, rot: -7 },
+    { photo: "paul-park.png", top: "30%", left: "40%", size: 150, rot: 3 },
+    { photo: "pete-benbow.jpg", top: "26%", left: "76%", size: 100, rot: -5 },
+    { photo: "stacey-riemer.jpg", top: "66%", left: "16%", size: 104, rot: 6 },
+    { photo: "tania-kalisa.png", top: "62%", left: "54%", size: 120, rot: -3 },
+];
+
+const teaser = [
+    { name: "Arnav Biyani", photo: "arnav-biyani.png" },
+    { name: "Paul Park", photo: "paul-park.png" },
+    { name: "Tania Umurerwa Kalisa", photo: "tania-kalisa.png" },
+    { name: "Prof. Pete Benbow", photo: "pete-benbow.jpg" },
+    { name: "Dr. Laurie Heyer", photo: "laurie-heyer.jpg" },
+];
+---
+
+<BaseLayout title="Community Research Fellows · Davidson College">
+    <div class="hero">
+        <div class="wrap">
+            <div class="hero-grid">
+                <div>
+                    <span class="eyebrow hero-eyebrow"
+                        >Davidson College &middot; Community Research Fellows</span
+                    >
+                    <h1 class="hero-h1">
+                        Research built <em>with</em> North Mecklenburg, not about
+                        it.
+                    </h1>
+                    <p class="hero-sub">
+                        Every summer, a small team of Davidson students and
+                        faculty moves into the neighborhoods of Davidson,
+                        Cornelius, and Huntersville to answer questions the
+                        community is actually asking.
+                    </p>
+                    <div class="hero-btns">
+                        <a class="btn btn-p" href={`${base}team.html`}
+                            >Meet the team <i class="ti ti-arrow-right"></i></a
+                        >
+                        <a class="btn btn-o" href={`${base}cohorts.html`}
+                            >See our cohorts</a
+                        >
+                        <a class="btn btn-o" href={`${base}join.html`}
+                            >Join CRF</a
+                        >
+                    </div>
+                </div>
+                <div class="hero-photos">
+                    {
+                        heroPhotos.map((p) => (
+                            <img
+                                src={`${base}images/${p.photo}`}
+                                alt=""
+                                style={`top:${p.top};left:${p.left};width:${p.size}px;height:${p.size}px;transform:rotate(${p.rot}deg)`}
+                            />
+                        ))
+                    }
+                </div>
+            </div>
+            <!--<div class="stats">
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">Summers of research, 2020&ndash;2026</div></div>
+    <div class="stat"><div class="stat-n">24</div><div class="stat-l">Student fellows since the program launched</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">North Mecklenburg towns we partner with</div></div>
+  </div>-->
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="wrap">
+            <div class="pull-quote">
+                <p>
+                    Every question we ask starts with a resident, not a dataset.
+                </p>
+                <span class="pull-quote-cite"
+                    >The ethos behind every CRF cohort since 2020</span
+                >
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="eyebrow">2026 cohort</span>
+                <h2 class="sec-h">The people doing the work</h2>
+                <p class="lead">
+                    Four student fellows and four faculty advisors, based out of
+                    the Mulliss Center for Civic Engagement.
+                </p>
+            </div>
+            <div class="team-teaser">
+                {
+                    teaser.map((t) => (
+                        <div class="team-teaser-item">
+                            <img
+                                src={`${base}images/${t.photo}`}
+                                alt={t.name}
+                            />
+                            <span>{t.name}</span>
+                        </div>
+                    ))
+                }
+                <div
+                    class="team-teaser-item"
+                    style="display:flex;flex-direction:column;justify-content:center;align-items:center"
+                >
+                    <a
+                        class="btn btn-o"
+                        href={`${base}team.html`}
+                        style="white-space:nowrap"
+                        >Meet everyone <i class="ti ti-arrow-right"></i></a
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrap">
+            <div class="split">
+                <div class="prose">
+                    <span class="eyebrow">Where the research lives</span>
+                    <h2 class="sec-h" style="margin:14px 0 16px">
+                        North Meck Insights
+                    </h2>
+                    <p>
+                        The data dashboards, neighborhood profiles, and stories
+                        fellows have produced live on a dedicated public-data
+                        portal: housing, education, and healthcare indicators
+                        for Davidson, Cornelius, and Huntersville, all built on
+                        open public data.
+                    </p>
+                    <a
+                        class="btn btn-p"
+                        href="https://davidsoncollege-communityresearch.github.io/crf-northmeck-portal/"
+                        target="_blank"
+                        rel="noopener"
+                        >Explore North Meck Insights <i
+                            class="ti ti-arrow-up-right"></i></a
+                    >
+                </div>
+                <div
+                    class="card"
+                    style="min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:14px"
+                >
+                    <div class="card-t">Are you a Davidson student?</div>
+                    <p class="card-b">
+                        CRF is open to students from any major with an interest
+                        in data, community engagement, or public-interest
+                        research. No prior data science background required.
+                    </p>
+                    <a
+                        class="btn btn-o"
+                        href={`${base}join.html`}
+                        style="align-self:flex-start"
+                        >Learn how to join <i class="ti ti-arrow-right"></i></a
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

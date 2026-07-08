@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/*$/, '/');
+---
+<BaseLayout title="Join CRF · Community Research Fellows">
+
+<div class="wrap"><div class="crumb"><a href={`${base}index.html`}>Home</a><i class="ti ti-chevron-right"></i><span>Join CRF</span></div></div>
+
+<div class="hero"><div class="wrap">
+  <span class="eyebrow hero-eyebrow">For Davidson students</span>
+  <h1 class="hero-h1">Join Community Research Fellows</h1>
+  <p class="hero-sub">Spend a summer doing research that matters to the town next door, pairing with faculty advisors and North Mecklenburg community partners to answer real questions with real data.</p>
+</div></div>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">What a summer looks like</span>
+    <h2 class="sec-h">Fieldwork, faculty mentorship, public output</h2>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-search"></i></div>
+      <div class="card-t">Research</div>
+      <div class="card-b">Literature reviews, focus groups, and surveys administered directly to North Meck neighborhoods, grounded in open public data (Census, HUD, county records).</div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-users"></i></div>
+      <div class="card-t">Mentorship</div>
+      <div class="card-b">Work in a small team alongside faculty advisors from data science, the social sciences, and civic engagement, plus community partners on the ground.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-report"></i></div>
+      <div class="card-t">A real audience</div>
+      <div class="card-b">Your work gets published as a report, a public dashboard, or a plain-language brief that community members and partner organizations actually use.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <div class="split">
+    <div class="prose">
+      <span class="eyebrow">Who should apply</span>
+      <h2 class="sec-h" style="margin:14px 0 16px">Any major, any class year</h2>
+      <p>CRF is open to Davidson students from any major with an interest in data, community engagement, or public-interest research. Past fellows have come from Data Science, Computer Science, Economics, Political Science, Psychology, Sociology, Anthropology, and more. No prior data science background required.</p>
+      <p>Fellows are paired with faculty advisors and typically work in a team of two to four alongside a community partner organization for the summer.</p>
+    </div>
+    <div class="card">
+      <div class="card-t">Ready to apply?</div>
+      <div class="scaffold-note" style="margin-top:14px"><i class="ti ti-pencil"></i><div><strong>Application details coming soon.</strong> This section needs a direct contact email or application link from the program team.</div></div>
+      <a class="btn btn-o" style="margin-top:6px" href="https://www.davidson.edu/offices-and-services/civic-engagement" target="_blank" rel="noopener">Contact the Mulliss Center <i class="ti ti-arrow-up-right"></i></a>
+    </div>
+  </div>
+</div></section>
+
+</BaseLayout>

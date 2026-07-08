@@ -1,0 +1,31 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/*$/, '/');
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand-mark">Community Research <b>Fellows</b></span>
+        <p class="foot-about">A Davidson College program pairing students and faculty with North Mecklenburg communities on public-interest data research, run out of the Mulliss Center for Civic Engagement.</p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <div class="foot-t">Program</div>
+          <a class="foot-l" href={`${base}about.html`}>About CRF</a>
+          <a class="foot-l" href={`${base}team.html`}>Meet the team</a>
+          <a class="foot-l" href={`${base}cohorts.html`}>Cohort history</a>
+          <a class="foot-l" href={`${base}join.html`}>Join CRF</a>
+        </div>
+        <div>
+          <div class="foot-t">Elsewhere</div>
+          <a class="foot-l" href="https://davidsoncollege-communityresearch.github.io/crf-northmeck-portal/" target="_blank" rel="noopener">North Meck Insights <i class="ti ti-arrow-up-right" style="font-size:11px"></i></a>
+          <a class="foot-l" href="https://www.davidson.edu/offices-and-services/civic-engagement" target="_blank" rel="noopener">Mulliss Center <i class="ti ti-arrow-up-right" style="font-size:11px"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&#169; 2026 Davidson College Community Research Fellows &#183; Davidson, NC</span>
+      <span>Data equity, always &#183; open data only</span>
+    </div>
+  </div>
+</footer>

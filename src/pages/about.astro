@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/*$/, '/');
+---
+<BaseLayout title="About · Community Research Fellows">
+
+<div class="wrap"><div class="crumb"><a href={`${base}index.html`}>Home</a><i class="ti ti-chevron-right"></i><span>About</span></div></div>
+
+<section class="section"><div class="wrap">
+  <div class="split" style="align-items:stretch;grid-template-columns:1fr 1.1fr">
+    <div class="prose">
+      <span class="eyebrow">About the program</span>
+      <h1 class="sec-h" style="margin:14px 0 18px;font-size:34px">Community Research Fellows</h1>
+      <p>Community Research Fellows (CRF) is a Davidson College program launched in summer 2020, a collaboration between the Mulliss Center for Civic Engagement and Davidson's Data CATS program. It engages students and faculty in place-based community research in partnership with the community and citizen leaders it serves: not research done <em>on</em> a community, but <em>with</em> one.</p>
+      <p>Recent cohorts have focused on North Mecklenburg County (Davidson, Cornelius, and Huntersville), examining housing, healthcare, and early-childhood care and education through a data equity framework. Each summer's cohort builds on the last, typically adding one new community determinant to the group's public research.</p>
+      <div class="callout info">
+        <div class="callout-t">Data equity is central to how we work. We apply a diversity, equity, and inclusion lens to how we collect, analyze, and present data, amplifying voices often left out of official statistics.</div>
+        <div class="callout-s">Beckman &amp; Long, 2016 &middot; Urban Institute Data Equity Framework, 2021</div>
+      </div>
+    </div>
+    <div class="card" style="width:100%;display:flex;flex-direction:column;justify-content:center;gap:10px">
+      <div class="card-t">We use open public data only</div>
+      <p class="card-b">The U.S. Census Bureau, HUD, Mecklenburg County records, and published reports. Everything fellows publish is cited and downloadable.</p>
+      <a class="btn btn-o" style="align-self:flex-start" href="https://davidsoncollege-communityresearch.github.io/crf-northmeck-portal/sources.html" target="_blank" rel="noopener">See our sources <i class="ti ti-arrow-up-right"></i></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">How it works</span>
+    <h2 class="sec-h">One summer, one small team, one new question</h2>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-users-group"></i></div>
+      <div class="card-t">The team</div>
+      <div class="card-b">Each summer, a small team of student fellows works alongside two to four faculty advisors from across data science, the social sciences, and civic engagement.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-clipboard-data"></i></div>
+      <div class="card-t">The method</div>
+      <div class="card-b">Fellows draw on literature reviews, focus groups, and surveys administered directly to North Meck neighborhoods, treating residents and citizen leaders as research partners, not subjects.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-report"></i></div>
+      <div class="card-t">The output</div>
+      <div class="card-b">Reports, public data dashboards, and plain-language "research in brief" documents with accessible visualizations, built to be used by the community, not just cited by it.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Our home on campus</span>
+    <h2 class="sec-h">The Mulliss Center for Civic Engagement</h2>
+  </div>
+  <div class="split">
+    <div class="prose">
+      <p>Formerly Davidson's Center for Civic Engagement, the William F. and Betty G. Mulliss Center connects students, faculty, and staff with public and nonprofit organizations to drive positive, community-driven change. It's the campus home of the Community Research Fellows program, and the bridge between Davidson's classrooms and the towns of North Mecklenburg.</p>
+      <p>The center sits within the D.G. and Harriet Wall Martin Institute for Public Good, Davidson's civic hub launched in 2025 with $47 million in support, where it serves as the civic-engagement program area.</p>
+    </div>
+    <div class="card">
+      <div class="card-t">Recent milestones</div>
+      <ul class="cohort-people" style="margin-top:12px">
+        <li><a class="cf-name" href="https://www.davidson.edu/news/2026/02/26/davidson-college-secures-47-million-launch-martin-institute-public-good" target="_blank" rel="noopener" style="color:var(--accent)">Renamed for William F. &rsquo;33 and Betty G. Mulliss (2026)</a></li>
+        <li><a class="cf-name" href="https://www.davidson.edu/news/2026/02/26/davidson-college-secures-47-million-launch-martin-institute-public-good" target="_blank" rel="noopener" style="color:var(--accent)">Director's chair endowed by Katie &rsquo;90 &amp; Stan Humphries &rsquo;90</a></li>
+        <li><span class="cf-name">Anchors the Community Research Fellows program</span></li>
+      </ul>
+      <a class="btn btn-o" style="margin-top:16px" href="https://www.davidson.edu/offices-and-services/civic-engagement" target="_blank" rel="noopener">Visit the Mulliss Center <i class="ti ti-arrow-up-right"></i></a>
+    </div>
+  </div>
+</div></section>
+
+</BaseLayout>

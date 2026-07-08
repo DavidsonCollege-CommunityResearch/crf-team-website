@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/*$/, '/');
+
+const fellows = [
+  { id: 'arnav', name: 'Arnav Biyani', photo: 'arnav-biyani.png', major: 'Economics major, Data Science minor', hometown: 'Kolkata, India' },
+  { id: 'mai', name: 'Mai Phan', photo: 'mai-phan.jpeg', major: 'Data Science major, Economics minor', hometown: 'Hanoi, Vietnam' },
+  { id: 'paul', name: 'Paul Park', photo: 'paul-park.png', major: 'Data Science major', hometown: 'Seong-nam, South Korea' },
+  { id: 'tania', name: 'Tania Umurerwa Kalisa', photo: 'tania-kalisa.png', major: 'Data Science major', hometown: 'Kigali, Rwanda' },
+];
+
+const faculty = [
+  {
+    name: 'Prof. Pete Benbow',
+    photo: 'pete-benbow.jpg',
+    role: 'Faculty advisor',
+    bio: 'Pete Benbow is the James B. Duke Assistant Professor of the Practice in Data Science. A Davidson graduate and native of neighboring Cabarrus County, NC, his teaching focuses on database systems and data engineering, the back-end infrastructure that makes data science possible.',
+  },
+  {
+    name: 'Dr. Kevin Wang',
+    photo: 'kevin-wang.jpg',
+    role: 'Faculty advisor',
+    bio: 'My research primarily focuses on Bayesian statistics, statistical learning, and their intersections with bioinformatics. I am also particularly interested in interdisciplinary data science, especially its unique role in fields such as social sciences and humanities. As part of the department, I teach and develop statistics and data science courses while also helping build a data science curriculum.',
+  },
+  {
+    name: 'Dr. Laurie Heyer',
+    photo: 'laurie-heyer.jpg',
+    role: 'Faculty advisor',
+    bio: 'Laurie Heyer is the John T. Kimbrough Professor of Mathematics and Computer Science, Associate Dean for Data and Computing, and co-director of the Community Research Fellows program at Davidson College. She has co-authored two biology textbooks and conducts collaborative research with students and colleagues in data science.',
+  },
+  {
+    name: 'Dr. Stacey Riemer',
+    photo: 'stacey-riemer.jpg',
+    role: 'Faculty advisor',
+    bio: 'Stacey Riemer is the Associate Dean of Students & Director of the Center for Civic Engagement. She provides strategic direction, supervision and management to the center for civic engagement, the college union, leadership development, and the Lula Bell Houston Resource Center. She has over 30 years of experience in higher education as a practitioner and faculty member, and currently teaches a seminar on high impact experiential learning each semester.',
+  },
+];
+
+function initials(name: string) {
+  return name.split(' ').filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join('');
+}
+---
+<BaseLayout title="Team · Community Research Fellows">
+
+<div class="wrap"><div class="crumb"><a href={`${base}index.html`}>Home</a><i class="ti ti-chevron-right"></i><span>Team</span></div></div>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">2026 cohort</span>
+    <h1 class="sec-h">Meet the team</h1>
+    <p class="lead">This summer's fellows and their faculty advisors, based out of the Mulliss Center for Civic Engagement in Davidson, NC.</p>
+  </div>
+
+  <div class="scaffold-note"><i class="ti ti-pencil"></i><div><strong>Bios coming soon.</strong> Each Fellow's own introduction will be added here once written.</div></div>
+
+  <div class="member-grid">
+    {fellows.map(f => (
+      <div class="member">
+        {f.photo
+          ? <img class="member-photo" src={`${base}images/${f.photo}`} alt={f.name} />
+          : <div class="member-photo ph">{initials(f.name)}</div>}
+        <div class="member-n">{f.name}</div>
+        <div class="member-major">{f.major}</div>
+        <div class="member-hometown">{f.hometown}</div>
+      </div>
+    ))}
+  </div>
+
+  <span class="eyebrow" style="display:block;margin-top:48px">Faculty advisors</span>
+  <div class="faculty-grid">
+    {faculty.map(f => (
+      <div class="fac">
+        <img class="fac-photo" src={`${base}images/${f.photo}`} alt={f.name} />
+        <div>
+          <div class="fac-n">{f.name}</div>
+          <div class="fac-r">{f.role}</div>
+          <p class="fac-bio">{f.bio}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2)">Davidson College Center for Civic Engagement &middot; Mulliss Center, Davidson, NC.</p>
+</div></section>
+
+</BaseLayout>

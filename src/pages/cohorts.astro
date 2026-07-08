@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/*$/, '/');
+
+const cohorts = [
+  {
+    year: 2025,
+    theme: 'Education & childcare',
+    subtitle: 'K–12 racial composition, early-childhood access and cost',
+    desc: 'The 2025 cohort examined K–12 school composition and access to childcare across North Mecklenburg, mapping where families face the steepest gaps in early-childhood care and how enrollment patterns shape opportunity.',
+    placeholder: false,
+    fellows: [
+      { name: 'Allie Vorley', sub: 'class of ’27', meta: 'Computer Science major & Educational Studies minor from Seattle, Washington' },
+      { name: 'Calli Robles', sub: 'class of ’26', meta: 'Sociology major & Data Science minor from Charlotte, North Carolina' },
+      { name: 'Gaby Mata', sub: 'class of ’26', meta: 'Psychology major & Anthropology minor from Chicago, Illinois' },
+      { name: 'Patrick Grimes', sub: 'class of ’27', meta: 'Data Science major & German Studies minor from New York' },
+    ],
+    faculty: [
+      { name: 'Dr. Stacey Riemer', sub: 'Ph.D.', meta: 'Associate Dean of Students & Director, Center for Civic Engagement: teaches high-impact experiential learning' },
+      { name: 'Dr. Laurie Heyer', sub: 'Ph.D.', meta: 'John T. Kimbrough Professor of Mathematics & Computer Science; Associate Dean for Data & Computing: co-director of the CRF program' },
+      { name: 'Dr. Andrew O’Geen', sub: 'Ph.D.', meta: 'Associate Professor of Political Science: research and teaching in law and politics' },
+      { name: 'Prof. Pete Benbow', sub: '', meta: 'James B. Duke Assistant Professor of Practice in Data Science: data engineering and business intelligence' },
+    ],
+  },
+  {
+    year: 2024,
+    theme: 'Community research cohort',
+    subtitle: 'Continuing the North Meck research agenda',
+    desc: null,
+    placeholder: true,
+    fellows: [
+      { name: 'Hannah Holmes', sub: 'class of ’26', meta: 'Anthropology major & Data Science minor from Beaumont, Texas' },
+      { name: 'Kerem Atas', sub: 'class of ’26', meta: 'Computer Science major & Data Science minor from Bursa, Turkey' },
+      { name: 'Mary Elizabeth Shoop', sub: 'class of ’26', meta: 'Political Science major & Data Science minor from Asheville, North Carolina' },
+      { name: 'Philo Gabra', sub: 'class of ’25', meta: 'Computer Science major & Data Science minor' },
+    ],
+    faculty: [
+      { name: 'Dr. Stacey Riemer', sub: 'Ph.D.', meta: 'Associate Dean of Students & Director, Center for Civic Engagement: teaches high-impact experiential learning' },
+      { name: 'Dr. Laurie Heyer', sub: 'Ph.D.', meta: 'John T. Kimbrough Professor of Mathematics & Computer Science; Associate Dean for Data & Computing: co-director of the CRF program' },
+      { name: 'Dr. Aubrey Condor', sub: 'Ph.D.', meta: 'Data scientist and researcher: artificial intelligence for educational applications' },
+      { name: 'Dr. Hilary Green', sub: 'Ph.D.', meta: 'James B. Duke Professor of Africana Studies: race, class and gender in pre-1920 African American history, Reconstruction and Civil War memory' },
+    ],
+  },
+  {
+    year: 2023,
+    theme: 'NC school boards',
+    subtitle: 'Case studies and community dashboards on local school governance',
+    desc: 'The 2023 cohort built case studies and community dashboards on North Carolina school boards, tracing how local governance decisions affect students and families across the region.',
+    placeholder: false,
+    fellows: [
+      { name: 'Tyler Yandt', sub: 'class of ’24', meta: 'Computer Science major & Data Science minor' },
+      { name: 'Owen Williamson', sub: 'class of ’24', meta: 'Political Science major' },
+      { name: 'Malavika Kalani', sub: 'class of ’24', meta: 'Mathematics & Computer Science major' },
+      { name: 'Huey Li', sub: 'class of ’24', meta: 'Computer Science & Economics double major' },
+    ],
+    faculty: [
+      { name: 'Dr. Stacey Riemer', sub: 'Ph.D.', meta: 'Associate Dean of Students & Director, Center for Civic Engagement: teaches high-impact experiential learning' },
+      { name: 'Dr. Laurie Heyer', sub: 'Ph.D.', meta: 'John T. Kimbrough Professor of Mathematics & Computer Science; Associate Dean for Data & Computing: co-director of the CRF program' },
+      { name: 'Dr. Brittany Murray', sub: 'Ph.D.', meta: 'Malcolm O. Partin Assistant Professor of Educational Studies & Political Science: families, education policy and school resource allocation' },
+    ],
+  },
+  {
+    year: 2022,
+    theme: 'Multi-topic dashboard',
+    subtitle: 'Housing, health and education indicators combined into one view',
+    desc: 'The 2022 cohort combined housing, health and education indicators into a single multi-topic dashboard, giving the community one place to see how these determinants intersect.',
+    placeholder: false,
+    fellows: [
+      { name: 'Jane Berick', sub: 'class of ’23', meta: 'Psychology major & Communication Studies minor' },
+      { name: 'Brynn Jones', sub: 'class of ’24', meta: 'Data Science major & Computer Science minor' },
+    ],
+    faculty: [
+      { name: 'Dr. Stacey Riemer', sub: 'Ph.D.', meta: 'Associate Dean of Students & Director, Center for Civic Engagement: teaches high-impact experiential learning' },
+      { name: 'Dr. Laurie Heyer', sub: 'Ph.D.', meta: 'John T. Kimbrough Professor of Mathematics & Computer Science; Associate Dean for Data & Computing: co-director of the CRF program' },
+      { name: 'Dr. Andrew O’Geen', sub: 'Ph.D.', meta: 'Associate Professor of Political Science: research and teaching in law and politics' },
+      { name: 'Dr. Jason Byers', sub: 'Ph.D.', meta: 'Assistant Professor of Political Science (UConn); formerly Visiting Assistant Professor of Data Science at Davidson: quantitative methods in American politics' },
+    ],
+  },
+  {
+    year: 2021,
+    theme: 'Community research cohort',
+    subtitle: 'Building on the foundational needs assessment',
+    desc: null,
+    placeholder: true,
+    fellows: [
+      { name: 'John Curtin', sub: 'class of ’23', meta: 'Economics major' },
+      { name: 'Sohan Gade', sub: 'class of ’23', meta: 'Economics major & Data Science minor' },
+      { name: 'Tyler McLaren', sub: 'class of ’22', meta: 'Political Science major' },
+      { name: 'Savanna Vest', sub: 'class of ’22', meta: 'Digital & Computational Studies major & Gender & Sexuality Studies minor' },
+    ],
+    faculty: [
+      { name: 'Dr. Stacey Riemer', sub: 'Ph.D.', meta: 'Associate Dean of Students & Director, Center for Civic Engagement: teaches high-impact experiential learning' },
+      { name: 'Dr. Laurie Heyer', sub: 'Ph.D.', meta: 'John T. Kimbrough Professor of Mathematics & Computer Science; Associate Dean for Data & Computing: co-director of the CRF program' },
+      { name: 'Dr. Andrew O’Geen', sub: 'Ph.D.', meta: 'Associate Professor of Political Science: research and teaching in law and politics' },
+      { name: 'Dr. Rebeca Fernandez', sub: 'Ph.D.', meta: 'Associate Professor of Writing & Educational Studies; Director of the Writing Center: language development and academic socialization of linguistic minorities' },
+    ],
+  },
+  {
+    year: 2020,
+    theme: 'Needs assessment',
+    subtitle: 'The foundational North Meck community survey that launched this work',
+    desc: 'The founding 2020 cohort ran a community needs assessment, a foundational survey of North Mecklenburg that set the research agenda for every cohort that followed.',
+    placeholder: false,
+    fellows: [
+      { name: 'Bryce Anthony', sub: 'class of ’23', meta: 'Computer Science major & Applied Mathematics minor' },
+      { name: 'Garnet Brown', sub: 'class of ’21', meta: 'Economics major & Data Science minor' },
+    ],
+    faculty: [
+      { name: 'Dr. Stacey Riemer', sub: 'Ph.D.', meta: 'Associate Dean of Students & Director, Center for Civic Engagement: teaches high-impact experiential learning' },
+      { name: 'Dr. Che Smith', sub: 'Ph.D.', meta: 'Senior Analytics Engineer; formerly Visiting Assistant Professor of Data Science at Davidson: data modeling, bias reduction and visualization' },
+    ],
+  },
+];
+---
+<BaseLayout title="Cohorts · Community Research Fellows">
+
+<div class="wrap"><div class="crumb"><a href={`${base}index.html`}>Home</a><i class="ti ti-chevron-right"></i><span>Cohorts</span></div></div>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Six years of research</span>
+    <h1 class="sec-h">One cohort, one summer, one new question</h1>
+    <p class="lead">Every year builds on the last. Here's every Community Research Fellows cohort since the program's founding needs assessment in 2020.</p>
+  </div>
+
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px">
+    <div>
+      <div class="card-t" style="margin-bottom:4px">2026 &middot; This summer's cohort</div>
+      <div class="card-b">The current fellows and their faculty advisors are underway right now.</div>
+    </div>
+    <a class="btn btn-p" href={`${base}team.html`}>Meet the 2026 team <i class="ti ti-arrow-right"></i></a>
+  </div>
+
+  <div class="cohort-acc">
+    {cohorts.map((c, i) => (
+      <details class="cohort-item" open={i === 0}>
+        <summary>
+          <div class="cohort-head">
+            <span class="cohort-y">{c.year}</span>
+            <span class="cohort-titles">
+              <span class="cohort-t">{c.theme}</span>
+              <span class="cohort-s">{c.subtitle}</span>
+            </span>
+          </div>
+          <i class="ti ti-chevron-down"></i>
+        </summary>
+        <div class="cohort-panel">
+          {c.placeholder
+            ? <p class="cohort-desc placeholder">Add a short summary of the {c.year} cohort's research here.</p>
+            : <p class="cohort-desc">{c.desc}</p>}
+          <div class="cohort-groups">
+            <div>
+              <div class="cohort-grp-label">Fellows</div>
+              <ul class="cohort-people">
+                {c.fellows.map(f => (
+                  <li><span class="cf-name">{f.name}</span>{f.sub && <span class="cf-sub">{f.sub}</span>}<span class="cf-meta">{f.meta}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div class="cohort-grp-label">Faculty</div>
+              <ul class="cohort-people">
+                {c.faculty.map(f => (
+                  <li><span class="cf-name">{f.name}</span>{f.sub && <span class="cf-sub">{f.sub}</span>}<span class="cf-meta">{f.meta}</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+</div></section>
+
+</BaseLayout>
